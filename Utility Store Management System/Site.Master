@@ -1,0 +1,568 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Site.Master.cs"
+    Inherits="Utility_Store_Management_System.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head runat="server">
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        <%: Page.Title %> - Utility Store
+    </title>
+
+
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference
+        runat="server"
+        path="~/Content/css" />
+
+    <link href="~/favicon.ico"
+          rel="shortcut icon"
+          type="image/x-icon" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Your CSS -->
+ <link href="<%= ResolveUrl("~/CSS/Home.css?v=4") %>" rel="stylesheet" />
+
+</head>
+
+<body>
+
+<form id="form1" runat="server">
+
+    <asp:ScriptManager runat="server">
+        <Scripts>
+
+            <asp:ScriptReference Name="MsAjaxBundle" />
+            <asp:ScriptReference Name="jquery" />
+
+            <asp:ScriptReference
+                Name="WebForms.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/WebForms.js" />
+
+            <asp:ScriptReference
+                Name="WebUIValidation.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/WebUIValidation.js" />
+
+            <asp:ScriptReference
+                Name="MenuStandards.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/MenuStandards.js" />
+
+            <asp:ScriptReference
+                Name="GridView.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/GridView.js" />
+
+            <asp:ScriptReference
+                Name="DetailsView.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/DetailsView.js" />
+
+            <asp:ScriptReference
+                Name="TreeView.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/TreeView.js" />
+
+            <asp:ScriptReference
+                Name="WebParts.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/WebParts.js" />
+
+            <asp:ScriptReference
+                Name="Focus.js"
+                Assembly="System.Web"
+                Path="~/Scripts/WebForms/Focus.js" />
+
+            <asp:ScriptReference Name="WebFormsBundle" />
+
+        </Scripts>
+    </asp:ScriptManager>
+
+
+    <!-- ================= TOP CONTACT BAR ================= -->
+
+    <div class="top-contact-bar">
+
+        <div class="container">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                <div class="d-flex align-items-center gap-4 contact-left">
+
+                    <div class="contact-item">
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        <span>0300-1234567</span>
+
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="contact-item">
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                        <span>support@utilitystore.com</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item delivery-text">
+
+                    <i class="bi bi-truck"></i>
+
+                    <span>
+                        Free Delivery on Orders Above Rs. 5,000
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN HEADER ================= -->
+
+    <div class="main-header">
+
+        <div class="container">
+
+            <div class="header-content">
+
+
+                <!-- ================= LOGO ================= -->
+
+                <div class="store-logo">
+
+                    <i class="bi bi-shop"></i>
+
+                    <div class="logo-text">
+
+                        <span>UTILITY</span>
+
+                        <strong>STORE</strong>
+
+                    </div>
+
+                </div>
+
+
+            <!-- ================= SEARCH ================= -->
+
+            <div class="search-area">
+
+                <div class="search-box">
+
+                                    <!-- Category Dropdown -->
+
+<asp:DropDownList
+    ID="ddlCategories"
+    runat="server"
+    CssClass="category-dropdown">
+
+    <asp:ListItem Text="All Categories"
+                  Value="All">
+    </asp:ListItem>
+
+    <asp:ListItem Text="Fruits"
+                  Value="Fruits">
+    </asp:ListItem>
+
+    <asp:ListItem Text="Vegetables"
+                  Value="Vegetables">
+    </asp:ListItem>
+
+    <asp:ListItem Text="Meat"
+                  Value="Meat">
+    </asp:ListItem>
+
+    <asp:ListItem Text="Snacks"
+                  Value="Snacks">
+    </asp:ListItem>
+
+    <asp:ListItem Text="Rice"
+                  Value="Rice">
+    </asp:ListItem>
+
+</asp:DropDownList>
+
+             <!-- Divider -->
+
+        <div class="search-divider"></div>
+
+                    <i class="bi bi-search search-icon"></i>
+
+                    <asp:TextBox
+                        ID="txtSearch"
+                        runat="server"
+                        CssClass="search-input"
+                        placeholder="Search products...">
+                    </asp:TextBox>
+                               
+                    
+                    <asp:Button
+                        ID="btnSearch"
+                        runat="server"
+                        Text="Search"
+                        CssClass="search-button"
+                        OnClick="btnSearch_Click"/>
+
+                </div>
+
+            </div>
+
+
+                <!-- ================= ACTION BUTTONS ================= -->
+
+                <div class="header-actions">
+
+
+                    <!-- Sign In / Sign Out -->
+
+                    <asp:LinkButton
+                        ID="btnLoginLogout"
+                        runat="server"
+                        CssClass="header-action"
+                        OnClick="btnLoginLogout_Click"
+                        CausesValidation="false">
+
+                        <i class="bi bi-person"></i>
+
+                        <asp:Literal
+                            ID="litLoginLogout"
+                            runat="server">
+                        </asp:Literal>
+
+                    </asp:LinkButton>
+
+
+                    <!-- Cart -->
+
+                    
+<!--- <span class="cart-count">0</span> --->
+
+                   
+
+<a href="<%= ResolveUrl("~/Cart.aspx") %>" class="header-action">
+    <i class="bi bi-cart3"></i>
+    <span>Cart</span>
+    <span class="cart-count">
+        <%= GetCartCount() %>
+    </span>
+</a>
+                    <!-- Hamburger Menu: after Cart -->
+<button type="button"
+        class="hamburger-btn"
+        id="hamburgerBtn"
+        aria-label="Open menu"
+        aria-controls="storeSideMenu"
+        aria-expanded="false"
+        onclick="toggleStoreMenu()">
+    <i class="bi bi-list"></i>
+</button>
+
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+    <!-- Side Menu Overlay -->
+<div id="menuOverlay"
+     class="menu-overlay"
+     onclick="closeStoreMenu()">
+</div>
+
+<!-- Side Menu -->
+<aside id="storeSideMenu"
+       class="store-side-menu"
+       aria-hidden="true">
+
+    <div class="side-menu-header">
+        <h4>Utility Store</h4>
+        <button type="button"
+                class="close-menu-btn"
+                onclick="closeStoreMenu()"
+                aria-label="Close menu">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <div class="side-menu-links">
+        <a href="<%= ResolveUrl("~/Home.aspx") %>">
+            <i class="bi bi-house"></i> Home
+        </a>
+
+        <a href="<%= ResolveUrl("~/Home.aspx") %>#categories">
+            <i class="bi bi-grid"></i> Categories
+        </a>
+
+        <a href="<%= ResolveUrl("~/Home.aspx") %>#offers">
+            <i class="bi bi-tag"></i> Offers
+        </a>
+
+        <a href="<%= ResolveUrl("~/About.aspx") %>">
+    <i class="bi bi-info-circle"></i> About Us
+</a>
+
+<a href="<%= ResolveUrl("~/ContactUs.aspx") %>">
+    <i class="bi bi-envelope"></i> Contact Us
+</a>
+        <hr />
+
+        <a href="<%= ResolveUrl("~/Login.aspx") %>">
+            <i class="bi bi-person"></i> Customer Sign In
+        </a>
+
+        <a href="<%= ResolveUrl("~/Staff/StaffLogin.aspx") %>">
+            <i class="bi bi-person-badge"></i> Staff Login
+        </a>
+
+        <a href="<%= ResolveUrl("~/Admin/AdminLogin.aspx") %>">
+            <i class="bi bi-shield-lock"></i> Admin Login
+        </a>
+    </div>
+</aside>
+
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <nav class="main-navbar">
+
+        <div class="container">
+
+            <div class="nav-content">
+
+                <a href="Home.aspx"
+                   class="nav-link">
+                    Home
+                </a>
+
+                <a href="<%= ResolveUrl("~/Home.aspx") %>#categories"
+   class="nav-link">
+    Categories
+</a>
+
+               <a href="<%= ResolveUrl("~/Home.aspx") %>#offers"
+   class="nav-link">
+    Offers
+</a>
+
+               <a href="<%= ResolveUrl("~/About.aspx") %>"
+   class="nav-link">
+    About Us
+</a>
+
+                <a href="<%= ResolveUrl("~/ContactUs.aspx") %>" class="nav-link">
+    Contact Us
+</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= PAGE CONTENT ================= -->
+
+    <asp:ContentPlaceHolder
+        ID="MainContent"
+        runat="server">
+    </asp:ContentPlaceHolder>
+
+
+    <!-- ================= FOOTER =================  
+
+    <footer class="footer-banner">
+
+        <div class="footer-content">
+
+
+            <div class="footer-feature">
+
+                <div class="footer-icon">
+
+                    <i class="bi bi-truck"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Free Delivery</h4>
+
+                    <p>
+                        On orders above Rs. 5,000
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-feature">
+
+                <div class="footer-icon">
+
+                    <i class="bi bi-shield-lock"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Secure Payment</h4>
+
+                    <p>
+                        100% secure payment
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer> -->
+
+    <!-- ================= FOOTER ================= -->
+
+<footer class="footer-banner">
+
+    <div class="footer-content">
+
+        <!-- Free Delivery -->
+        <div class="footer-feature">
+
+            <div class="footer-icon">
+                <i class="bi bi-truck"></i>
+            </div>
+
+            <div>
+                <h4>Free Delivery</h4>
+                <p>On orders above Rs. 5,000</p>
+            </div>
+
+        </div>
+
+
+        <!-- Secure Payment -->
+        <div class="footer-feature">
+
+            <div class="footer-icon">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+
+            <div>
+                <h4>Secure Payment</h4>
+                <p>100% secure payment</p>
+            </div>
+
+        </div>
+
+
+        <!-- Trusted Platform -->
+        <div class="footer-feature">
+
+            <div class="footer-icon">
+                <i class="bi bi-patch-check"></i>
+            </div>
+
+            <div>
+                <h4>Trusted Platform</h4>
+                <p>Your trusted online utility store</p>
+            </div>
+
+        </div>
+
+
+        <!-- Customer Support -->
+        <div class="footer-feature">
+
+            <div class="footer-icon">
+                <i class="bi bi-headset"></i>
+            </div>
+
+            <div>
+                <h4>Customer Support</h4>
+                <p>We're here to help you</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+</form>
+
+
+    <script>
+    function openStoreMenu() {
+        document.getElementById("storeSideMenu").classList.add("menu-open");
+        document.getElementById("menuOverlay").classList.add("menu-open");
+
+        document.getElementById("storeSideMenu").setAttribute("aria-hidden", "false");
+        document.getElementById("hamburgerBtn").setAttribute("aria-expanded", "true");
+    }
+
+    function closeStoreMenu() {
+        document.getElementById("storeSideMenu").classList.remove("menu-open");
+        document.getElementById("menuOverlay").classList.remove("menu-open");
+
+        document.getElementById("storeSideMenu").setAttribute("aria-hidden", "true");
+        document.getElementById("hamburgerBtn").setAttribute("aria-expanded", "false");
+    }
+
+    function toggleStoreMenu() {
+        var menu = document.getElementById("storeSideMenu");
+
+        if (menu.classList.contains("menu-open")) {
+            closeStoreMenu();
+        } else {
+            openStoreMenu();
+        }
+    }
+    </script>
+
+
+<asp:PlaceHolder runat="server">
+
+    <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+
+</asp:PlaceHolder>
+
+</body>
+
+</html>

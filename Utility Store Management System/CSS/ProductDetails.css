@@ -1,0 +1,538 @@
+﻿/* =================================
+   Utility Store Home Page
+   ================================= */
+
+:root {
+    --primary-purple: #17165c;
+    --dark-purple: #21156f;
+    --orange: #ff8a00;
+    --pink: #e91e63;
+    --light-bg: #f8f8fc;
+    --text-dark: #17165c;
+}
+
+
+/* ===========================
+   Page
+=========================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-dark);
+}
+
+
+/* ===========================
+   Top Contact Bar
+=========================== */
+
+.top-contact-bar {
+    background: #17165c;
+    color: #fff;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+
+/* Contact Left */
+
+.contact-left {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Contact Item */
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+
+
+    /* Icons */
+
+    .contact-item i {
+        color: white;
+        font-size: 15px;
+    }
+
+
+/* Divider */
+
+.divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.35);
+}
+
+
+/* Delivery */
+
+.delivery-text {
+    font-weight: 500;
+}
+
+
+/* ===========================
+   Mobile Responsive
+=========================== */
+
+@media (max-width: 768px) {
+
+    .top-contact-bar {
+        padding: 8px 0;
+        font-size: 12px;
+    }
+
+    .contact-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .delivery-text {
+        margin-top: 10px;
+    }
+}
+/* ================================
+   Main Header
+================================ */
+
+.main-header {
+    background: white;
+    padding: 18px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+
+/* Header Layout */
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* ================================
+   Store Logo
+================================ */
+
+.store-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+}
+
+
+    .store-logo > i {
+        font-size: 38px;
+        color: var(--orange);
+    }
+
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+
+    .logo-text span {
+        color: var(--primary-purple);
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+
+    .logo-text strong {
+        color: var(--orange);
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+
+/* ================================
+   Search Area
+================================ */
+
+.search-area {
+    flex: 1;
+    max-width: 650px;
+}
+
+
+.search-box {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #dcdce8;
+    border-radius: 7px;
+    overflow: hidden;
+    background: white;
+}
+/* ================================
+   Categories Dropdown
+================================ */
+
+.category-dropdown {
+    height: 100%;
+    width: 145px;
+    border: none;
+    padding: 0 12px;
+    color: var(--primary-purple);
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+    .category-dropdown:focus {
+        outline: none;
+    }
+
+/* Divider between category and search */
+
+.search-divider {
+    width: 1px;
+    height: 28px;
+    background: #dcdce8;
+}
+
+/* Search Icon */
+
+.search-icon {
+    color: #77758e;
+    font-size: 17px;
+    margin-left: 15px;
+}
+
+
+/* Search Input */
+
+.search-input {
+    flex: 1;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #333;
+}
+
+
+    .search-input:focus {
+        outline: none;
+    }
+
+
+
+
+/* Search Button */
+
+.search-button {
+    height: 100%;
+    border: none;
+    padding: 0 22px;
+    background: var(--orange);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+    .search-button:hover {
+        background: #e87b00;
+    }
+
+
+/* ================================
+   Header Actions
+================================ */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+.header-action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary-purple);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+    .header-action i {
+        font-size: 22px;
+    }
+
+
+    .header-action:hover {
+        color: var(--orange);
+    }
+
+
+/* ================================
+   Cart Count
+================================ */
+
+.cart-action {
+    position: relative;
+}
+
+
+.cart-count {
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    min-width: 18px;
+    height: 18px;
+    padding: 1px 5px;
+    border-radius: 50%;
+    background: var(--pink);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+@media (max-width: 768px) {
+
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .store-logo {
+        justify-content: center;
+    }
+
+    .search-area {
+        width: 100%;
+        max-width: none;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .search-box {
+        height: 45px;
+    }
+
+    .category-dropdown {
+        max-width: 120px;
+    }
+
+    .search-button {
+        padding: 0 15px;
+    }
+}
+
+/* ================================
+   Navigation Bar
+================================ */
+
+.main-navbar {
+    background: var(--primary-purple);
+    width: 100%;
+}
+
+
+/* Navigation Content */
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+
+/* Navigation Links */
+
+.main-navbar .nav-link {
+    position: relative;
+    display: block;
+    padding: 15px 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+
+    /* Hover */
+
+    .main-navbar .nav-link:hover {
+        background: var(--dark-purple);
+        color: var(--orange);
+    }
+
+
+    /* Active Home */
+
+    .main-navbar .nav-link.active {
+        background: var(--orange);
+        color: white;
+    }
+
+
+    /* Orange line on hover */
+
+    .main-navbar .nav-link:not(.active)::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 5px;
+        width: 0;
+        height: 2px;
+        background: var(--orange);
+        transform: translateX(-50%);
+        transition: 0.3s;
+    }
+
+
+    .main-navbar .nav-link:not(.active):hover::after {
+        width: 35px;
+    }
+
+
+/* ================================
+   Mobile Navigation
+================================ */
+
+@media (max-width: 768px) {
+
+    .nav-content {
+        flex-wrap: wrap;
+    }
+
+    .main-navbar .nav-link {
+        padding: 12px 15px;
+        font-size: 13px;
+    }
+}
+
+
+/* ================= PRODUCT DETAILS IMAGE ================= */
+
+.product-details-container .product-image-box {
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.product-details-container .product-image {
+    width: 100%;
+    max-width: 350px;
+    height: 350px;
+    object-fit: contain;
+}
+
+/* ================= PRICE ================= */
+
+.original-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-left: 10px;
+    font-size: 18px;
+}
+
+
+/* ================= ADD TO CART ================= */
+
+.add-cart-button {
+    background: #ff8c00;
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+    .add-cart-button:hover {
+        background: #e67600;
+    }
+
+
+
+
+/* ================================
+   Footer Banner
+   ================================ */
+
+.footer-banner {
+    width: 100%;
+    min-height: 110px;
+    background: linear-gradient( 90deg, #21156f, #17165c );
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-content {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.footer-feature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #35218b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.footer-feature h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.footer-feature p {
+    margin: 3px 0 0;
+    font-size: 13px;
+}
+

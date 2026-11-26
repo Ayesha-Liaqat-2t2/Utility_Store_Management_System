@@ -1,0 +1,345 @@
+﻿/* ================================
+   Utility Store Registration Page
+   ================================ */
+
+:root {
+    --primary-purple: #17165c;
+    --dark-purple: #21156f;
+    --orange: #ff8a00;
+    --pink: #e91e63;
+    --light-bg: #f8f8fc;
+    --text-dark: #17165c;
+    --border-color: #dcdce8;
+}
+
+/* Page */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-dark);
+}
+
+/* ===========================
+   Top Contact Bar
+=========================== */
+
+.top-contact-bar {
+    background: #17165c;
+    color: #fff;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.contact-left {
+    display: flex;
+    align-items: center;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+
+    .contact-item i {
+        color: white;
+        font-size: 15px;
+    }
+
+.divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.35);
+}
+
+.delivery-text {
+    font-weight: 500;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .top-contact-bar {
+        padding: 8px 0;
+        font-size: 12px;
+    }
+
+    .contact-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    .delivery-text {
+        margin-top: 10px;
+    }
+}
+/* ================================
+   Hero Banner
+   ================================ */
+
+.hero-banner {
+    width: 100%;
+    min-height: 220px;
+    background: linear-gradient( 135deg, #17165c 0%, #251675 55%, #3b177c 100% );
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+
+
+/* Hero image */
+
+.hero-image {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    width: 430px;
+    max-width: 45%;
+}
+
+
+
+
+
+/* ================================
+   Registration Section
+   ================================ */
+
+.registration-section {
+    position: relative;
+    margin-top: -10px;
+    padding: 10px 20px 60px;
+    background: white;
+}
+
+.registration-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.registration-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    color: var(--primary-purple);
+}
+
+    .registration-title span {
+        color: var(--orange);
+    }
+
+/* Form */
+
+.form-label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: var(--primary-purple);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* Input */
+
+.form-control {
+    height: 48px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-size: 15px;
+    color: #333;
+    background: white;
+}
+
+    .form-control:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.12);
+    }
+
+/* Input with icon */
+
+.input-wrapper {
+    position: relative;
+}
+
+    .input-wrapper .form-control {
+        padding-left: 45px;
+    }
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #77758e;
+    z-index: 2;
+}
+
+/* Password eye */
+
+.password-eye {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #77758e;
+}
+
+/* Terms */
+
+.terms {
+    margin: 15px 0 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+    .terms a {
+        color: #34208d;
+        text-decoration: none;
+    }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+/* Register button */
+
+.btn-register {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient( 90deg, #e91e63, #f22955, #ff8a00 );
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+  
+
+
+/* Message */
+
+.message {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Login link */
+
+.login-section {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e4e4e4;
+}
+
+    .login-section a {
+        color: #32178a;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .login-section a:hover {
+            text-decoration: underline;
+        }
+
+/* ================================
+   Footer Banner
+   ================================ */
+
+.footer-banner {
+    width: 100%;
+    min-height: 110px;
+    background: linear-gradient( 90deg, #21156f, #17165c );
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-content {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.footer-feature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #35218b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.footer-feature h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.footer-feature p {
+    margin: 3px 0 0;
+    font-size: 13px;
+}
+
+/* ================================
+   Responsive Design
+   ================================ */
+
+@media (max-width: 768px) {
+
+    .hero-banner {
+        min-height: 180px;
+    }
+
+    .store-logo {
+        left: 20px;
+        top: 20px;
+    }
+
+        .store-logo h1 {
+            font-size: 25px;
+        }
+
+
+
+    .registration-title {
+        font-size: 30px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 0;
+    }
+}

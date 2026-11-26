@@ -1,0 +1,476 @@
+﻿/* =========================================
+   Utility Store Login Page
+   ========================================= */
+
+
+/* =========================================
+   ROOT COLORS
+   ========================================= */
+
+:root {
+    --primary-purple: #17165c;
+    --dark-purple: #21156f;
+    --orange: #ff8a00;
+    --pink: #e91e63;
+    --light-bg: #f8f8fc;
+    --text-dark: #17165c;
+    --border-color: #dcdce8;
+}
+
+
+
+/* =========================================
+   PAGE
+   ========================================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text-dark);
+}
+
+
+
+/* =========================================
+   TOP CONTACT BAR
+   ========================================= */
+
+.top-contact-bar {
+    background: #17165c;
+    color: #fff;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+
+.contact-left {
+    display: flex;
+    align-items: center;
+}
+
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+}
+
+
+    .contact-item i {
+        color: white;
+        font-size: 15px;
+    }
+
+
+.divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.35);
+}
+
+
+.delivery-text {
+    font-weight: 500;
+}
+
+
+
+/* =========================================
+   HERO BANNER
+   ========================================= */
+
+.hero-banner {
+    width: 100%;
+    min-height: 220px;
+    background: linear-gradient( 135deg, #17165c 0%, #251675 55%, #3b177c 100% );
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+
+/* Hero image */
+
+.hero-image {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    width: 430px;
+    max-width: 45%;
+}
+
+
+
+/* =========================================
+   LOGIN SECTION
+   ========================================= */
+
+.login-section {
+    position: relative;
+    margin-top: -10px;
+    padding: 10px 20px 60px;
+    background: white;
+}
+
+
+.login-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+
+/* =========================================
+   LOGIN HEADING
+   ========================================= */
+
+.login-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--primary-purple);
+}
+
+
+    .login-title span {
+        color: var(--orange);
+    }
+
+
+.login-subtitle {
+    font-size: 15px;
+    color: #77758e;
+    margin-bottom: 32px;
+}
+
+
+
+/* =========================================
+   MESSAGE
+   ========================================= */
+
+.message {
+    display: block;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+
+/* =========================================
+   FORM GROUP
+   ========================================= */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+
+.form-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary-purple);
+}
+
+
+
+/* =========================================
+   PASSWORD HEADING
+   ========================================= */
+
+.password-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+    .password-heading .form-label {
+        margin-bottom: 8px;
+    }
+
+
+    .password-heading a {
+        color: #34208d;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+
+        .password-heading a:hover {
+            color: var(--orange);
+            text-decoration: underline;
+        }
+
+
+
+/* =========================================
+   INPUT
+   ========================================= */
+
+.input-wrapper {
+    position: relative;
+}
+
+
+.form-control {
+    height: 50px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    padding: 10px 15px;
+    padding-left: 47px;
+    font-size: 15px;
+    color: #333;
+    background: white;
+}
+
+
+    .form-control:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.12);
+    }
+
+
+
+/* =========================================
+   INPUT ICON
+   ========================================= */
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #77758e;
+    z-index: 2;
+    font-size: 19px;
+}
+
+
+
+/* =========================================
+   PASSWORD EYE
+   ========================================= */
+
+.password-eye {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #77758e;
+    font-size: 18px;
+    z-index: 3;
+}
+
+
+    .password-eye:hover {
+        color: #34208d;
+    }
+
+
+
+/* =========================================
+   REMEMBER ME
+   ========================================= */
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 0 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+
+    .remember-me input {
+        width: 19px;
+        height: 19px;
+        accent-color: #5426a5;
+    }
+
+
+    .remember-me label {
+        cursor: pointer;
+    }
+
+
+
+/* =========================================
+   LOGIN BUTTON
+   ========================================= */
+.btn-login {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient( 90deg, #e91e63, #f22955, #ff8a00 );
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s;
+} 
+
+
+    .btn-login:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 15px rgba(233, 30, 99, 0.25);
+    }
+    
+
+
+/* =========================================
+   REGISTER LINK
+   ========================================= */
+
+.register-section {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e4e4e4;
+    font-size: 14px;
+    color: #555;
+}
+
+
+    .register-section a {
+        color: #32178a;
+        font-weight: 600;
+        text-decoration: none;
+        margin-left: 5px;
+    }
+
+
+        .register-section a:hover {
+            color: var(--orange);
+            text-decoration: underline;
+        }
+
+
+
+/* =========================================
+   FOOTER BANNER
+   ========================================= */
+
+.footer-banner {
+    width: 100%;
+    min-height: 110px;
+    background: linear-gradient( 90deg, #21156f, #17165c );
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.footer-content {
+    width: 90%;
+    max-width: 1000px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+.footer-feature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.footer-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #35218b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+
+.footer-feature h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+
+.footer-feature p {
+    margin: 3px 0 0;
+    font-size: 13px;
+}
+
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+
+    .top-contact-bar {
+        padding: 8px 0;
+        font-size: 12px;
+    }
+
+
+    .contact-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+
+    .divider {
+        display: none;
+    }
+
+
+    .delivery-text {
+        margin-top: 10px;
+    }
+
+
+    .hero-banner {
+        min-height: 180px;
+    }
+
+
+    .hero-image {
+        width: 280px;
+        max-width: 55%;
+    }
+
+
+    .login-section {
+        padding: 10px 20px 50px;
+    }
+
+
+    .login-title {
+        font-size: 30px;
+    }
+
+
+    .login-container {
+        width: 100%;
+    }
+
+
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 0;
+    }
+}
